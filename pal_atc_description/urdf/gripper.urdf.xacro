@@ -104,6 +104,60 @@
       <axis xyz="0 0 1" />
     </joint>
 
+    <link name="${name}_tool_holder">
+      <inertial>
+        <origin
+          xyz="-0.00005 0.0 -0.03737"
+          rpy="0 0 0" />
+        <mass
+          value="0.17802" />
+        <inertia
+          ixx="0.00006"
+          ixy="0.0"
+          ixz="0.0"
+          iyy="0.00006"
+          iyz="0.0"
+          izz="0.00004" />
+      </inertial>
+      <visual>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://pal_atc_description/meshes/tool_holder.stl" />
+        </geometry>
+        <material
+          name="">
+          <color
+            rgba="0.827450980392157 0.83921568627451 0.827450980392157 1" />
+        </material>
+      </visual>
+      <collision>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="ppackage://pal_atc_description/meshes/tool_holder.stl" />
+        </geometry>
+      </collision>
+    </link>
+    <joint
+      name="${name}_tool_holder_joint"
+      type="fixed">
+      <origin
+        xyz="0 0 0.038678"
+        rpy="0 0 0" />
+      <parent
+        link="${name}_tool_mount" />
+      <child
+        link="${name}_tool_holder" />
+      <axis
+        xyz="0 0 0" />
+    </joint>
+
+
     <!-- Gazebo config -->
 
     <gazebo reference="${name}_base_link">
