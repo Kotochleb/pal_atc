@@ -1,0 +1,134 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+
+
+  <!-- GRIPPER DEFINITION -->
+  <xacro:macro name="pal_atc" params="tool_changer:=False name parent *origin">
+
+    <link name="${name}_base_link">
+      <inertial>
+        <origin
+          xyz="-0.00005 -0.00001 0.04654"
+          rpy="0 0 0" />
+        <mass
+          value="0.70250" />
+        <inertia
+          ixx="0.00060"
+          ixy="0.0"
+          ixz="0.0"
+          iyy="0.00061"
+          iyz="0.0"
+          izz="0.00052" />
+      </inertial>
+      <visual>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://pal_atc_description/meshes/pal_atc_base_link.stl" />
+        </geometry>
+        <material name="pal/DarkGrey"/>
+      </visual>
+      <collision>
+        <origin
+          xyz="0 0 0.03995"
+          rpy="0 0 0" />
+        <geometry>
+          <cylinder radius="0.0375" length="0.0799"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${name}_base_joint" type="fixed">
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <parent link="${parent}" />
+      <child link="${name}_base_link" />
+      <axis xyz="0 0 0" />
+    </joint>
+
+    <link name="${name}_tool_mount">
+      <inertial>
+        <origin
+          xyz="-0.00013 -0.00004 -0.01534"
+          rpy="0 0 0" />
+        <mass
+          value="0.11421" />
+        <inertia
+          ixx="0.00001"
+          ixy="0.0"
+          ixz="0.0"
+          iyy="0.00001"
+          iyz="0.0"
+          izz="0.00002"/>
+      </inertial>
+      <visual>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://pal_atc_description/meshes/tool_mount.stl" />
+        </geometry>
+        <material name="pal/DarkGrey"/>
+      </visual>
+      <collision>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <cylinder radius="0.0245" length="0.0256"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint
+      name="${name}_tool_mount_joint"
+      type="continuous">
+      <origin
+        xyz="0 0 0.10325"
+        rpy="0 0 0" />
+      <parent
+        link="${name}_base_link" />
+      <child
+        link="${name}_tool_mount" />
+      <limit
+        effort="100.0"
+        velocity="1.0" />
+      <dynamics
+        damping="0.0"
+        friction="0.0" />
+      <axis xyz="0 0 1" />
+    </joint>
+
+    <!-- Gazebo config -->
+
+    <gazebo reference="${name}_base_link">
+      <material>Gazebo/DarkGrey</material>
+      <mu1>0.9</mu1>
+      <mu2>0.9</mu2>
+    </gazebo>
+
+    <gazebo reference="${name}_tool_mount">
+      <material>Gazebo/DarkGrey</material>
+      <mu1>0.9</mu1>
+      <mu2>0.9</mu2>
+    </gazebo>
+
+    <!-- <gazebo reference="${name}_tool_holder">
+      <material>Gazebo/DarkGrey</material>
+      <mu1>0.9</mu1>
+      <mu2>0.9</mu2>
+    </gazebo> -->
+
+    <gazebo reference="${name}_tool_mount_joint">
+      <provideFeedback>1</provideFeedback>
+    </gazebo>
+
+
+  </xacro:macro>
+
+</robot>

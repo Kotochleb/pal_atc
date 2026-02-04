@@ -1,0 +1,10 @@
+${EE_SIDE_PREFIX}_forward_controller_vel:
+  ros__parameters:
+    type: velocity_controllers/JointGroupVelocityController
+    update_rate: 1000
+    
+    joints:
+      - ${EE_SIDE_PREFIX}_tool_mount_joint
+
+
+    interface_name: velocity

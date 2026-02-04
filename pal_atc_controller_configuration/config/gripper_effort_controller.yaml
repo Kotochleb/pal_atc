@@ -1,0 +1,10 @@
+${EE_SIDE_PREFIX}_controller_effort:
+  ros__parameters:
+    type: effort_controllers/JointGroupEffortController
+    update_rate: 1000
+    
+    joints:
+      - ${EE_SIDE_PREFIX}_tool_mount_joint
+
+
+    interface_name: effort

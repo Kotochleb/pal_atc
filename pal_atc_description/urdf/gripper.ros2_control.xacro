@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!-- 
+Copyright (c) 2023 PAL Robotics S.L. All rights reserved.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:macro name="ros2_control_pal_atc" params="name reduction">
+
+    <joint name="${name}_tool_mount_joint">
+      <command_interface name="position"/>
+      <command_interface name="velocity"/>
+      <command_interface name="effort"/>
+      <state_interface name="position">
+        <param name="initial_value">0.15</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+
+    <!-- Transmission only set to left finger joint, other joints are passive and mimic this
+    joint-->
+    <xacro:include filename="$(find pal_atc_description)/urdf/gripper.transmission.xacro" />
+    <xacro:pal_atc_transmission name="${name}_tool_mount"/>
+
+  </xacro:macro>
+</robot>
