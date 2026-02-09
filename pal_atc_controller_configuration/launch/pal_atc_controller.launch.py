@@ -49,7 +49,7 @@ def declare_actions(launch_description: LaunchDescription, launch_args: LaunchAr
         pkg_name='pal_atc_controller_configuration',
         paths=['launch', 'pal_atc_velocity_controller.launch.py'],
         launch_arguments={'side': LaunchConfiguration('side')})
-    
+
     launch_description.add_action(launch_velocity_controller)
 
     return

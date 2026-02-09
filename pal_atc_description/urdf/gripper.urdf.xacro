@@ -6,7 +6,7 @@
   <!-- GRIPPER DEFINITION -->
   <xacro:macro name="pal_atc" params="tool_changer:=False name parent *origin">
 
-    <link name="${name}_base_link">
+    <link name="${name}_pal_atc_base_link">
       <inertial>
         <origin
           xyz="-0.00005 -0.00001 0.04654"
@@ -27,7 +27,7 @@
           rpy="0 0 0" />
         <geometry>
           <mesh
-            filename="package://pal_atc_description/meshes/pal_atc_base_link.stl" />
+            filename="$(find pal_atc_description)/meshes/pal_atc_base_link.stl" />
         </geometry>
         <material name="pal/DarkGrey"/>
       </visual>
@@ -41,12 +41,12 @@
       </collision>
     </link>
 
-    <joint name="${name}_base_joint" type="fixed">
+    <joint name="${name}_pal_atc_base_joint" type="fixed">
       <origin
         xyz="0 0 0"
         rpy="0 0 0" />
       <parent link="${parent}" />
-      <child link="${name}_base_link" />
+      <child link="${name}_pal_atc_base_link" />
       <axis xyz="0 0 0" />
     </joint>
 
@@ -71,7 +71,7 @@
           rpy="0 0 0" />
         <geometry>
           <mesh
-            filename="package://pal_atc_description/meshes/tool_mount.stl" />
+            filename="$(find pal_atc_description)/meshes/tool_mount.stl" />
         </geometry>
         <material name="pal/DarkGrey"/>
       </visual>
@@ -92,15 +92,12 @@
         xyz="0 0 0.10325"
         rpy="0 0 0" />
       <parent
-        link="${name}_base_link" />
+        link="${name}_pal_atc_base_link" />
       <child
         link="${name}_tool_mount" />
-      <limit
-        effort="100.0"
-        velocity="1.0" />
       <dynamics
-        damping="0.0"
-        friction="0.0" />
+        damping="0.03"
+        friction="0.1" />
       <axis xyz="0 0 1" />
     </joint>
 
@@ -125,7 +122,7 @@
           rpy="0 0 0" />
         <geometry>
           <mesh
-            filename="package://pal_atc_description/meshes/tool_holder.stl" />
+            filename="$(find pal_atc_description)/meshes/tool_holder.stl" />
         </geometry>
         <material
           name="">
@@ -139,7 +136,7 @@
           rpy="0 0 0" />
         <geometry>
           <mesh
-            filename="ppackage://pal_atc_description/meshes/tool_holder.stl" />
+            filename="$(find pal_atc_description)/meshes/tool_holder.stl" />
         </geometry>
       </collision>
     </link>
@@ -160,7 +157,7 @@
 
     <!-- Gazebo config -->
 
-    <gazebo reference="${name}_base_link">
+    <gazebo reference="${name}_pal_atc_base_link">
       <material>Gazebo/DarkGrey</material>
       <mu1>0.9</mu1>
       <mu2>0.9</mu2>
@@ -172,11 +169,11 @@
       <mu2>0.9</mu2>
     </gazebo>
 
-    <!-- <gazebo reference="${name}_tool_holder">
+    <gazebo reference="${name}_tool_holder">
       <material>Gazebo/DarkGrey</material>
       <mu1>0.9</mu1>
       <mu2>0.9</mu2>
-    </gazebo> -->
+    </gazebo>
 
     <gazebo reference="${name}_tool_mount_joint">
       <provideFeedback>1</provideFeedback>

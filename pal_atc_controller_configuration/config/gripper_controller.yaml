@@ -13,3 +13,4 @@ ${EE_SIDE_PREFIX}_controller:
       stopped_velocity_tolerance: 5.0
       ${EE_SIDE_PREFIX}_tool_mount_joint:
         goal: 0.02
+

@@ -22,17 +22,15 @@ limitations under the License.
       <command_interface name="position"/>
       <command_interface name="velocity"/>
       <command_interface name="effort"/>
-      <state_interface name="position">
-        <param name="initial_value">0.15</param>
-      </state_interface>
+      <state_interface name="position"/>
       <state_interface name="velocity"/>
       <state_interface name="effort"/>
     </joint>
 
     <!-- Transmission only set to left finger joint, other joints are passive and mimic this
     joint-->
-    <xacro:include filename="$(find pal_atc_description)/urdf/gripper.transmission.xacro" />
-    <xacro:pal_atc_transmission name="${name}_tool_mount"/>
+    <!-- <xacro:include filename="$(find pal_atc_description)/urdf/gripper.transmission.xacro" />
+    <xacro:pal_atc_transmission name="${name}_tool_mount"/> -->
 
   </xacro:macro>
 </robot>
