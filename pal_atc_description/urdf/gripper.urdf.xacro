@@ -27,7 +27,7 @@
           rpy="0 0 0" />
         <geometry>
           <mesh
-            filename="$(find pal_atc_description)/meshes/pal_atc_base_link.stl" />
+            filename="package://pal_atc_description/meshes/pal_atc_base_link.stl" />
         </geometry>
         <material name="pal/DarkGrey"/>
       </visual>
@@ -71,7 +71,7 @@
           rpy="0 0 0" />
         <geometry>
           <mesh
-            filename="$(find pal_atc_description)/meshes/tool_mount.stl" />
+            filename="package://pal_atc_description/meshes/tool_mount.stl" />
         </geometry>
         <material name="pal/DarkGrey"/>
       </visual>
@@ -122,7 +122,7 @@
           rpy="0 0 0" />
         <geometry>
           <mesh
-            filename="$(find pal_atc_description)/meshes/tool_holder.stl" />
+            filename="package://pal_atc_description/meshes/tool_holder.stl" />
         </geometry>
         <material
           name="">
@@ -136,7 +136,7 @@
           rpy="0 0 0" />
         <geometry>
           <mesh
-            filename="$(find pal_atc_description)/meshes/tool_holder.stl" />
+            filename="package://pal_atc_description/meshes/tool_holder.stl" />
         </geometry>
       </collision>
     </link>
