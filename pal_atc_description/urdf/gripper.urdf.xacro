@@ -89,8 +89,8 @@
       name="${name}_tool_mount_joint"
       type="continuous">
       <origin
-        xyz="0 0 0.10325"
-        rpy="0 0 0" />
+        xyz="${0 + (gripper_right_tool_mount_dx if name=='gripper_right' else gripper_left_tool_mount_dx)} ${0 + (gripper_right_tool_mount_dy if name=='gripper_right' else gripper_left_tool_mount_dy)} ${0.10325 + (gripper_right_tool_mount_dz if name=='gripper_right' else gripper_left_tool_mount_dz)}"
+        rpy="${0 + (gripper_right_tool_mount_droll if name=='gripper_right' else gripper_left_tool_mount_droll)} ${0 + (gripper_right_tool_mount_dpitch if name=='gripper_right' else gripper_left_tool_mount_dpitch)} ${0 + (gripper_right_tool_mount_dyaw if name=='gripper_right' else gripper_left_tool_mount_dyaw)}" />
       <parent
         link="${name}_pal_atc_base_link" />
       <child

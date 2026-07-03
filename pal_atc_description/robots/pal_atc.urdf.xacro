@@ -16,6 +16,22 @@
     <xacro:property name="use_sim_time" value="$(arg use_sim_time)" />
     <xacro:property name="name" value="gripper"/>
 
+    <!-- Fallback defaults for geometric calibration deltas: this file is a standalone entry
+         point (own launch file) that never includes tiago_pro_description's
+         geometric_calibration.urdf.xacro, so these properties would otherwise be undefined. -->
+    <xacro:property name="gripper_right_tool_mount_dx" value="0.0" />
+    <xacro:property name="gripper_right_tool_mount_dy" value="0.0" />
+    <xacro:property name="gripper_right_tool_mount_dz" value="0.0" />
+    <xacro:property name="gripper_right_tool_mount_droll" value="0.0" />
+    <xacro:property name="gripper_right_tool_mount_dpitch" value="0.0" />
+    <xacro:property name="gripper_right_tool_mount_dyaw" value="0.0" />
+    <xacro:property name="gripper_left_tool_mount_dx" value="0.0" />
+    <xacro:property name="gripper_left_tool_mount_dy" value="0.0" />
+    <xacro:property name="gripper_left_tool_mount_dz" value="0.0" />
+    <xacro:property name="gripper_left_tool_mount_droll" value="0.0" />
+    <xacro:property name="gripper_left_tool_mount_dpitch" value="0.0" />
+    <xacro:property name="gripper_left_tool_mount_dyaw" value="0.0" />
+
     <!-- INCLUDES -->
 
     <!-- Helpers -->
