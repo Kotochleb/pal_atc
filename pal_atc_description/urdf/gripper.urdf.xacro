@@ -2,6 +2,9 @@
 
 <robot xmlns:xacro="http://ros.org/wiki/xacro">
 
+  <!-- Pass with_sc:=true to add a simplified capsule collision link on the
+       ATC (same argument as the capsules of pal_sea_arm_description). -->
+  <xacro:arg name="with_sc" default="false"/>
 
   <!-- GRIPPER DEFINITION -->
   <xacro:macro name="pal_atc" params="tool_changer:=False name parent *origin">
@@ -49,6 +52,30 @@
       <child link="${name}_pal_atc_base_link" />
       <axis xyz="0 0 0" />
     </joint>
+
+    <!-- ATC SC LINK — simplified capsule replacing the ATC cylinder
+         (R=16.5mm, L=126.0mm, from capsule_edits.yaml) for MPC collision avoidance -->
+    <xacro:if value="${'$(arg with_sc)' == 'true'}">
+      <link name="${name}_pal_atc_sc_link">
+        <collision>
+          <origin xyz="0 0 0.10095" rpy="0 0 0"/>
+          <geometry><cylinder radius="0.0165" length="0.126"/></geometry>
+        </collision>
+        <collision>
+          <origin xyz="0 0 0.16395" rpy="0 0 0"/>
+          <geometry><sphere radius="0.0165"/></geometry>
+        </collision>
+        <collision>
+          <origin xyz="0 0 0.03795" rpy="0 0 0"/>
+          <geometry><sphere radius="0.0165"/></geometry>
+        </collision>
+      </link>
+      <joint name="${name}_pal_atc_sc_link_joint" type="fixed">
+        <parent link="${name}_pal_atc_base_link"/>
+        <child link="${name}_pal_atc_sc_link"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+      </joint>
+    </xacro:if>
 
     <link name="${name}_tool_mount">
       <inertial>
